@@ -1,6 +1,6 @@
 /**
- * .docx export — rebuilds the Siemens "Field Report" template with the
- * user's content: brand banner, title + gray meta line, petrol section
+ * .docx export — builds a field-report .docx from the user's content:
+ * brand banner, title + gray meta line, petrol section
  * headings, bulleted sections, and a two-column photo grid with captions.
  */
 import {

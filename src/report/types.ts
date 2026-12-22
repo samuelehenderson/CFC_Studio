@@ -1,8 +1,8 @@
 /**
  * Daily field report — data model.
  *
- * Mirrors the Siemens "Field Report" Word template: header meta, four
- * narrative sections, and a photo grid with captions. Everything is plain
+ * A daily field report: header meta, four narrative sections, and a photo
+ * grid with captions. Everything is plain
  * JSON so a draft can autosave to localStorage and round-trip to exports.
  */
 
@@ -17,7 +17,7 @@ export interface ReportPhoto {
 }
 
 export interface ReportData {
-  /** Brand text in the top banner (template ships with SIEMENS). */
+  /** Brand/company text in the top banner (blank by default). */
   brand: string;
   docTitle: string;
   project: string;
@@ -31,7 +31,7 @@ export interface ReportData {
   working: string[];
   openItems: string[];
   photos: ReportPhoto[];
-  /** Footer line, e.g. "Siemens Smart Infrastructure". */
+  /** Footer line (optional). */
   footer: string;
 }
 
@@ -45,7 +45,7 @@ export const SECTION_TITLES = {
 
 /** Template accent colors, taken from the .docx source. */
 export const REPORT_COLORS = {
-  accent: '00646E', // Siemens petrol — brand + section headings
+  accent: '00646E', // petrol/teal — brand + section headings
   meta: '666666', // job / address line
   caption: '555555', // photo captions
   placeholderFill: 'EDEDED',
@@ -53,7 +53,7 @@ export const REPORT_COLORS = {
 
 export function emptyReport(): ReportData {
   return {
-    brand: 'SIEMENS',
+    brand: '',
     docTitle: 'Field Report',
     project: '',
     jobNumber: '',
@@ -65,7 +65,7 @@ export function emptyReport(): ReportData {
     working: [''],
     openItems: [''],
     photos: [],
-    footer: 'Siemens Smart Infrastructure',
+    footer: '',
   };
 }
 
@@ -95,7 +95,7 @@ export function cleanBullets(items: string[]): string[] {
   return items.map((s) => s.trim()).filter(Boolean);
 }
 
-/** Filename stem like "Field_Report_44OP1234567_2026-07-02". */
+/** Filename stem like "Field_Report_2026-07-02". */
 export function exportFileStem(r: ReportData): string {
   const bits = [r.docTitle || 'Field Report', r.jobNumber, r.date].filter(Boolean).join(' ');
   return bits.replace(/[^\w.-]+/g, '_').replace(/_+/g, '_').replace(/^_|_$/g, '');

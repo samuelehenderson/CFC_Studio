@@ -190,7 +190,7 @@ export function ReportView() {
               Project / building name
               <input
                 value={r.project}
-                placeholder="Central Plant Upgrade — Mercy General"
+                placeholder="Building / project name"
                 onChange={(e) => set('project', e.target.value)}
               />
             </label>
@@ -199,7 +199,7 @@ export function ReportView() {
                 Job number
                 <input
                   value={r.jobNumber}
-                  placeholder="44OP-123456"
+                  placeholder="Job #"
                   onChange={(e) => set('jobNumber', e.target.value)}
                 />
               </label>
@@ -213,7 +213,7 @@ export function ReportView() {
                 Site address
                 <input
                   value={r.siteAddress}
-                  placeholder="4001 J St, Sacramento CA"
+                  placeholder="123 Main St, City ST"
                   onChange={(e) => set('siteAddress', e.target.value)}
                 />
               </label>
@@ -221,7 +221,7 @@ export function ReportView() {
                 Tech / company
                 <input
                   value={r.tech}
-                  placeholder="S. Henderson — Siemens"
+                  placeholder="Name — Company"
                   onChange={(e) => set('tech', e.target.value)}
                 />
               </label>
